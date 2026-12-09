@@ -2,11 +2,19 @@
 <html lang="en">
 
 <head>
-    <title>Vincent Marichal</title>
     <meta charset="UTF-8">
-    <meta name="robots" content="noindex, nofollow">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vincent Marichal</title>
+
+    <!-- Privacy: no indexing, no archiving, no referrer leaks, nothing loaded from third parties -->
+    <meta name="robots" content="noindex, nofollow, noarchive, noimageindex, nosnippet">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+
     <meta name="description"
-        content="Trilingual and Marketing Management certified, Vincent is currently a business analyst at STIB-MIVB and isn't looking for a new opportunity.">
+        content="Trilingual and certified in Marketing Management, Vincent Marichal is currently a business analyst at STIB-MIVB and isn't looking for a new opportunity.">
+    <meta name="theme-color" content="#4dabf7">
 <!-- Jera rune version of the Favicon
     <link rel="apple-touch-icon" sizes="180x180" href="img/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon/favicon-32x32.png">
@@ -22,76 +30,54 @@
     <link rel="icon" type="image/png" sizes="512x512" href="img/favicon/fox/icon-512x512.png">
     <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="img/favicon/fox/apple-touch-icon.png">
 
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"
-        integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link href="css/normalize.css" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/3583cb185d.js" crossorigin="anonymous"></script>
-    <meta name="theme-color" content="#4dabf7">
-    <meta name="viewport" content="width=device-width">
-    <script>
-    <!--////////////////////////////////////////////////////Visitor changing tabs changes title and favicon////////////////////////////////////////////////////-->
-    window.onload = function () {
-        var pageTitle = document.title;
-        var attentionMessage = 'Hey, come back !';
-        var orginalfavicon = $("link[rel*='icon']").attr("href");
-        document.addEventListener('visibilitychange', function (e) {
-          var isPageActive = !document.hidden;
-          if (!isPageActive) {
-            document.title = attentionMessage;
-            $("link[rel*='icon']").attr("href", "img/favicon/away.png");
-          } else {
-            document.title = pageTitle;
-            $("link[rel*='icon']").attr("href", orginalfavicon);
-          }
-        });
-      };
-    </script>
+    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/fontawesome/fontawesome.css">
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
     <!--////////////////////////////////////////////////////DOWNLOAD////////////////////////////////////////////////////-->
-    <div class="bouton-download" id="fadein">
-        <a href="img/Vincent Marichal - Resume.pdf" rel="nofollow" target="_blank"
+    <div class="bouton-download fadein">
+        <a href="assets/Vincent_Marichal_Resume.pdf" rel="nofollow noopener noreferrer" target="_blank" aria-label="Download my resume (PDF)"
             class="carre bleu d-flex align-items-end justify-content-center"><i
-                class="fas fa-file-download fa-2x"></i></a>
+                class="fas fa-file-download fa-2x" aria-hidden="true"></i></a>
     </div>
     <!--////////////////////////////////////////////////////HEADER////////////////////////////////////////////////////-->
     <div class="container">
         <div class="row">
             <!-- Column 1 -->
             <div class="col-md-5 col-lg-4 p-0 pb-md-5">
-                <header class="pt-md-3" id="fadein">
+                <header class="pt-md-3 fadein">
                     <section class="image-back">
                         <div class="h-100 d-flex flex-column justify-content-end titre-cv mx-5 mt-md-3">
-                            <h1 class="text-white text-center graisse-bold mb-2">Vincent Marichal</h1>
+                            <h1 class="text-white text-center graisse-bold">Vincent Marichal</h1>
                             <!-- <h4 class="text-white graisse-light pl-1 pb-4">Business analyst</h4> -->
                         </div>
                     </section>
                     <section class="bg-bleu p-3 py-lg-4 px-md-3 px-lg-4">
                         <div class="d-flex p-4 p-md-3">
-                            <i class="i-info text-white fas fa-user-circle fa-2x"></i>
+                            <i class="i-info text-white fas fa-user-circle fa-2x" aria-hidden="true"></i>
                             <p class="text-description text-white pl-4">Bachelor and certified in Marketing Management,
                                 trilingual (French, English, Dutch) with an international experience and a passion for
                                 new technologies, and process and strategy optimization.</p>
                         </div>
                     </section>
                     <section class="navigation d-flex justify-content-center mx-md-4 p-sm-3 p-md-0">
-                        <nav>
+                        <nav aria-label="Sections">
                             <ul class="nav d-flex justify-content-center m-0 p-0 d-md-none">
                                 <!-- Information tab -->
-                                <li><a class="nav-link gris" href="#info"><i
-                                            class="nav-item px-1 fas fa-info-circle fa-3x"></i></a></li>
+                                <li><a class="nav-link gris" href="#info" aria-label="Information"><i
+                                            class="nav-item px-1 fas fa-info-circle fa-3x" aria-hidden="true"></i></a></li>
                                 <!-- Experience tab -->
-                                <li><a class="nav-link gris" href="#work"><i
-                                            class="nav-item px-1 fas fa-suitcase fa-3x"></i></a></li>
+                                <li><a class="nav-link gris" href="#work" aria-label="Work experience"><i
+                                            class="nav-item px-1 fas fa-suitcase fa-3x" aria-hidden="true"></i></a></li>
                                 <!-- Education tab -->
-                                <li><a class="nav-link gris" href="#education"><i
-                                            class="nav-item pl-1 fas fa-graduation-cap fa-3x"></i></a></li>
+                                <li><a class="nav-link gris" href="#education" aria-label="Education"><i
+                                            class="nav-item pl-1 fas fa-graduation-cap fa-3x" aria-hidden="true"></i></a></li>
                                 <!-- Skills tab -->
-                                <li><a class="nav-link gris" href="#skills"><i
-                                            class="nav-item px-1 fas fa-cogs fa-3x"></i></a></li>
+                                <li><a class="nav-link gris" href="#skills" aria-label="Skills"><i
+                                            class="nav-item px-1 fas fa-cogs fa-3x" aria-hidden="true"></i></a></li>
                             </ul>
                         </nav>
                     </section>
@@ -103,103 +89,93 @@
                     <div id="info" class="bg-bleu pl-4 py-4 tab-content hide">
                         <hr class="ligne">
                         <div class="d-flex align-items-center p-3 px-sm-4 px-md-2 px-lg-3 py-3">
-                            <i class="i-info text-white far fa-calendar-alt fa-2x"></i>
-                            <p class="text-white pl-4">21/09/1989
-                                <script>
-                                    var dob = new Date("09/21/1989");
-                                    var month_diff = Date.now() - dob.getTime();
-                                    var age_dt = new Date(month_diff);
-                                    var year = age_dt.getUTCFullYear();
-                                    var age = Math.abs(year - 1970);
-                                    document.write("(" + age + " years old" + ")");
-                                </script>
-                            </p>
+                            <i class="i-info text-white far fa-calendar-alt fa-2x" aria-hidden="true"></i>
+                            <p class="text-white pl-4">September 1989 <span data-birth="1989-09"></span></p>
                         </div>
                         <div class="d-flex align-items-center p-3 px-sm-4 px-md-2 px-lg-3 py-3">
-                            <i class="i-info text-white fas fa-map fa-2x"></i>
-                            <p class="text-white pl-4">Brussels, Belgium</p>
+                            <i class="i-info text-white fas fa-map fa-2x" aria-hidden="true"></i>
+                            <p class="text-white pl-4">Walloon Brabant, Belgium</p>
                         </div>
                         <div class="d-flex align-items-center p-3 px-sm-4 px-md-2 px-lg-3 py-3">
-                            <i class="i-info text-white fas fa-car fa-2x"></i>
+                            <i class="i-info text-white fas fa-car fa-2x" aria-hidden="true"></i>
                             <p class="text-white pl-4">B driving license</p>
                         </div>
                         <hr>
                         <div class="d-flex align-items-center p-3 px-sm-4 px-md-2 px-lg-3 py-3">
-                            <i class="i-info text-white fas fa-envelope fa-2x"></i>
-                            <a class="text-white pl-4"
-                                href="mailto:&#109;%61&#114;ich&#97;%6c&#46;v%69%6ec%65nt&#64;&#103;&#109;%61%69&#108;%2e%63%6f%6d">marichal.vincent&#64;gmail.com</a>
+                            <i class="i-info text-white fas fa-envelope fa-2x" aria-hidden="true"></i>
+                            <a class="text-white pl-4" href="mailto:&#109;%61&#114;ich&#97;%6c&#46;v%69%6ec%65nt&#64;&#103;&#109;%61%69&#108;%2e%63%6f%6d">marichal.vincent&#64;gmail.com</a>
                         </div>
                         <div class="d-flex align-items-center p-3 px-sm-4 px-md-2 px-lg-3 py-3">
-                            <i class="i-info text-white fas fa-phone-alt fa-2x"></i>
+                            <i class="i-info text-white fas fa-phone-alt fa-2x" aria-hidden="true"></i>
                             <a href="tel:32477837808" class="text-white pl-4">+32 477 83 78 08</a>
                         </div>
                         <div class="d-flex align-items-center p-3 px-sm-4 px-md-2 px-lg-3 py-3">
-                            <i class="i-info text-white fab fa-linkedin fa-2x"></i>
-                            <a class="text-white pl-4" target="_blank"
+                            <i class="i-info text-white fab fa-linkedin fa-2x" aria-hidden="true"></i>
+                            <!-- TODO: put your real LinkedIn URL and label back (removed in the zip you sent) -->
+                            <a class="text-white pl-4" target="_blank" rel="noopener noreferrer"
                                 href="https://www.linkedin.com/in/vnctmrchl/">linkedin.com/in/vnctmrchl</a>
                         </div>
                         <hr>
                         <div class="d-flex align-items-center p-3 px-sm-4 px-md-2 px-lg-3 py-3">
-                            <i class="i-info text-white fas fa-comments fa-2x"></i>
+                            <i class="i-info text-white fas fa-comments fa-2x" aria-hidden="true"></i>
                             <p class="text-white text-uppercase pl-4">Languages</p>
                         </div>
                         <div class="d-flex flex-column px-5 pb-4">
-                            <p title="C2" class="langue text-white py-2">French</p>
+                            <p class="langue text-white py-2">French <span class="lang-level">C2</span></p>
                             <div class="progress">
-                                <a data-toggle="tooltip" title="C2" class="progress-bar" role="progressbar"
-                                    aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
-                                </a>
+                                <div class="progress-bar lvl-100" role="progressbar" aria-label="French, C2"
+                                    aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
                             </div>
-                            <p title="C2" class="langue text-white py-2">English</p>
+                            <p class="langue text-white py-2">English <span class="lang-level">C2</span></p>
                             <div class="progress">
-                                <a data-toggle="tooltip" title="C2" class="progress-bar" role="progressbar"
-                                    aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%;">
-                                </a>
+                                <div class="progress-bar lvl-100" role="progressbar" aria-label="English, C2"
+                                    aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
                             </div>
-                            <p title="B2" class="langue text-white py-2">Dutch</p>
+                            <p class="langue text-white py-2">Dutch <span class="lang-level">B2</span></p>
                             <div class="progress">
-                                <a data-toggle="tooltip" title="B2" class="progress-bar" role="progressbar"
-                                    aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" style="width: 75%;">
-                                </a>
+                                <div class="progress-bar lvl-75" role="progressbar" aria-label="Dutch, B2"
+                                    aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
                             </div>
                         </div>
                         <hr>
                         <div class="d-flex align-items-center p-3 px-sm-4 px-md-2 px-lg-3 py-3">
-                            <i class="i-info text-white fas fa-heart fa-2x"></i>
-                            <p class="text-white text-uppercase pl-4">Hobbies</p>
+                            <i class="i-info text-white fas fa-heart fa-2x" aria-hidden="true"></i>
+                            <p class="text-white text-uppercase pl-4">Interests</p>
                         </div>
                         <div class="row container-fluid px-5 py-3">
                             <div class="txt-hobbies col-6 text-white d-flex flex-column align-items-center pb-4">
-                                <i class="p-3 fas fa-guitar fa-2x"></i>
+                                <i class="p-3 fas fa-guitar fa-2x" aria-hidden="true"></i>
                                 <p class="text-white">Music</p>
                             </div>
                             <div class="txt-hobbies col-6 text-white d-flex flex-column align-items-center pb-4">
-                                <i class="p-3 fas fa-dumbbell fa-2x"></i>
-                                <p class="text-white">Fitness</p>
+                                <svg class="icon-bow" viewBox="500 215 952 1500" preserveAspectRatio="xMidYMid meet" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <path d="M575 215L574 217L573 221L571 226L568 232L566 238L564 246L562 254L561 262L559 269L557 275L555 284L555 293L556 305L560 318L566 330L576 343L588 352L602 359L616 366L630 373L645 379L659 385L673 390L685 395L697 401L709 406L721 411L731 415L742 419L752 423L762 428L773 433L785 439L798 446L811 453L823 459L836 466L847 473L858 481L868 488L879 496L890 504L901 513L912 522L922 532L932 541L941 550L949 559L956 566L963 573L968 579L973 585L978 591L982 597L986 604L991 612L996 621L1001 631L1006 642L1010 653L1015 664L1019 675L1022 685L1024 693L1026 698L1026 704L1027 711L1028 720L1028 731L1029 743L1030 758L1032 772L1034 785L1037 796L1039 809L1042 822L1045 835L1049 850L1054 864L1059 879L1066 893L1073 907L1080 920L1087 932L1094 943L1102 954L1109 964L1116 975L1125 986L1134 996L1142 1005L1149 1012L1155 1017L1160 1022L1163 1026L1167 1031L1172 1038L1178 1047L1183 1057L1189 1067L1194 1077L1199 1087L1204 1096L1207 1105L1211 1113L1214 1121L1216 1127L1218 1133L1219 1138L1220 1144L1221 1150L1221 1158L1222 1168L1222 1178L1222 1189L1221 1201L1220 1213L1218 1226L1216 1239L1213 1251L1210 1264L1206 1278L1202 1292L1197 1307L1191 1322L1185 1337L1179 1353L1173 1368L1167 1382L1161 1397L1154 1412L1148 1427L1141 1441L1134 1456L1128 1470L1122 1483L1116 1495L1111 1506L1105 1517L1099 1528L1094 1539L1089 1550L1084 1561L1081 1572L1078 1581L1075 1590L1072 1598L1070 1608L1068 1617L1068 1627L1070 1637L1074 1648L1080 1659L1088 1670L1097 1679L1107 1688L1116 1697L1125 1704L1132 1710L1136 1715L1164 1685L1158 1681L1151 1674L1143 1667L1134 1659L1126 1651L1118 1643L1113 1637L1110 1632L1109 1628L1108 1624L1108 1620L1109 1615L1110 1609L1112 1603L1115 1596L1119 1588L1124 1581L1130 1574L1136 1567L1144 1558L1152 1549L1160 1539L1169 1529L1178 1517L1187 1506L1197 1494L1207 1482L1217 1468L1227 1455L1237 1441L1248 1427L1257 1412L1267 1398L1276 1384L1285 1369L1294 1353L1303 1337L1312 1321L1320 1305L1327 1289L1333 1272L1339 1256L1344 1240L1348 1224L1352 1208L1355 1192L1357 1177L1359 1162L1359 1147L1359 1132L1358 1118L1356 1104L1353 1092L1350 1079L1346 1068L1343 1055L1338 1042L1333 1028L1327 1014L1320 1001L1314 987L1307 974L1300 962L1293 949L1285 936L1276 925L1268 915L1261 907L1255 900L1250 895L1247 890L1244 885L1239 878L1234 869L1229 860L1224 852L1220 843L1216 835L1213 828L1211 821L1209 814L1207 807L1205 799L1204 789L1202 780L1201 769L1199 758L1198 748L1197 740L1196 732L1196 723L1195 711L1195 698L1193 682L1190 665L1186 647L1180 631L1174 615L1168 600L1161 585L1153 570L1145 555L1137 541L1129 528L1121 515L1112 504L1103 492L1094 481L1084 471L1074 461L1063 451L1051 441L1038 432L1024 423L1010 414L995 405L979 396L963 387L948 379L932 372L915 366L898 360L882 355L865 350L850 347L835 343L821 340L807 337L794 333L781 330L769 328L757 326L747 324L736 322L726 320L715 317L702 312L688 308L674 303L661 298L648 293L637 288L629 284L624 281L621 282L619 282L616 282L613 280L611 277L608 273L605 267L603 262L602 258L603 255L604 251L606 246L607 242L609 237L611 233L613 229Z"/>
+                                    <path d="M583 290L568 1045M590 1088L1090 1640" fill="none" stroke="currentColor" stroke-width="118" stroke-linecap="round"/>
+                                    <path d="M560 1075L1190 851" fill="none" stroke="currentColor" stroke-width="130"/>
+                                    <path d="M1452 757L1216 989L1122 726Z"/>
+                                    <path d="M500 1053L622 1008L670 1030L652 1088L531 1133L555 1083Z"/>
+                                </svg>
+                                <p class="text-white">Archery</p>
                             </div>
                             <div class="txt-hobbies col-6 text-white d-flex flex-column align-items-center pb-4">
-                                <i class="p-3 fas fa-hiking fa-2x"></i>
+                                <i class="p-3 fas fa-hiking fa-2x" aria-hidden="true"></i>
                                 <p class="text-white">Trekking</p>
                             </div>
                             <div class="txt-hobbies col-6 text-white d-flex flex-column align-items-center pb-4">
-                                <i class="p-3 fas fa-dog fa-2x"></i>                                
-                                <a class="text-white" target="_blank" title="Check out my club" href="https://canicrossbrussels.com/">Canicross</a>
-                            <!-- 
-                            If Canicross replaced by Shooting
-                                <i class="p-3 fas fa-crosshairs fa-2x"></i>
-                                <p class="text-white">Shooting</p> 
-                            -->
+                                <i class="p-3 fas fa-dumbbell fa-2x" aria-hidden="true"></i>
+                                <p class="text-white">Fitness</p>
                             </div>
                             <div class="txt-hobbies col-6 text-white d-flex flex-column align-items-center pb-4">
-                                <i class="p-3 fas fa-book fa-2x"></i>
+                                <i class="p-3 fas fa-book fa-2x" aria-hidden="true"></i>
                                 <p class="text-white">Reading</p>
                             </div>
                             <div class="txt-hobbies col-6 text-white d-flex flex-column align-items-center pb-4">
-                                <i class="p-3 fas fa-dice-d20 fa-2x"></i>
-                                <a data-toggle="tooltip" title="Try typing the Konami Code" class="text-white">Games</a>
+                                <i class="p-3 fas fa-dice-d20 fa-2x" aria-hidden="true"></i>
+                                <p class="text-white" title="Try typing the Konami Code">Games</p>
                             </div>
                         </div>
                     </div>
+                </section>
             </div>
             <!-- Column 2 -->
             <div class="col-md-7 col-lg-8 p-0 pb-md-5">
@@ -207,166 +183,254 @@
                 <main class="mx-md-4 d-md-flex flex-column justify-content-between">
                     <!-- //////////////////////////////////////////////////// -->
                     <!-- Experience section -->
+                    <!--
+                        How to read Work and Education: one block per EMPLOYER (or SCHOOL), newest first.
+                        Roles (or diplomas) are stacked inside it, newest first; the newest current role gets class "current".
+                    -->
                     <div id="work" class="py-sm-3 pb-lg-1 tab-content hide">
                         <div class="shadow bg-white my-3 py-3 py-md-4">
-                            <div class="d-flex align-items-center justify-content-left px-5">
-                                <i class="mobile-hide fas fa-suitcase fa-2x gris"></i>
-                                <h1 class="pl-3">Work Experience</h1>
+                            <div class="section-head">
+                                <i class="fas fa-suitcase fa-2x gris" aria-hidden="true"></i>
+                                <h2 class="section-title">Work Experience</h2>
                             </div>
-                            <!-- Experience 1 -->
-                            <div class="poste py-2 px-5">
-                                <div class="col-12 d-md-flex flex-wrap align-items-center pl-0">
-                                    <h4 class="gris pr-2 mb-0">Business Analyst</h4>
-                                    <h6 class="graisse-light mb-0">@STIB-MIVB, Belgium</h6>
+                            <!-- Block 1: STIB-MIVB -->
+                            <div class="poste employer py-2 px-5">
+                                <div class="employer-head">
+                                    <div class="d-flex flex-wrap align-items-baseline">
+                                        <h3 class="h4 gris pr-2 mb-0">STIB-MIVB</h3>
+                                        <p class="employer-place">Belgium</p>
+                                    </div>
                                 </div>
-                                <h5 class="bleu graisse-light"> SEP 2018 - Today</h5>
-                                <p class="gris">Product owner, Customer Information board member, Project management,
-                                    Marketing strategy, Process optimization, Risk analysis, KPI, SLA</p>
+                                <ol class="roles">
+                                    <li class="role current">
+                                        <div class="role-head">
+                                            <h4 class="h5 gris role-title">Business Owner</h4>
+                                            <p class="employer-place">@Digital Customer Experience</p>
+                                            <span class="role-dates bleu">JAN 2027 - TODAY</span>
+                                        </div>
+                                        <p class="gris">Accountable for needs, priorities and value of passenger information in stations and vehicles: screens, audio announcements and music.
+                                        <br>Business Analysis, AI tools development, Board member</p>
+                                    </li>
+                                    <li class="role">
+                                        <div class="role-head">
+                                            <h4 class="h5 gris role-title">Business Analyst</h4>
+                                            <p class="employer-place">@Customer Information</p>
+                                            <span class="role-dates bleu">SEP 2018 - DEC 2026</span>
+                                        </div>
+                                        <p class="gris">Business-side lead on major IT-delivered projects: requirements, vendor selection, testing, UAT, hypercare and production incidents.
+                                        <br>AI tools development, Board member, process optimisation, KPIs</p>
+                                    </li>
+                                </ol>
                             </div>
-                            <!-- /Experience 1 -->
+                            <!-- /Block 1 -->
                             <hr class="hr-work">
-                            <!-- Experience 2 -->
-                            <div class="poste py-2 px-5">
-                                <div class="col-12 d-md-flex flex-wrap align-items-center pl-0">
-                                    <h4 class="gris pr-2 mb-0">Finance & Insuring Expert</h4>
-                                    <h6 class="graisse-light mb-0">@Belfius Bank, Belgium</h6>
+                            <!-- Block 2: Belfius Bank -->
+                            <div class="poste employer py-2 px-5">
+                                <div class="employer-head">
+                                    <div class="d-flex flex-wrap align-items-baseline">
+                                        <h3 class="h4 gris pr-2 mb-0">Belfius Bank</h3>
+                                        <p class="employer-place">Belgium</p>
+                                    </div>
                                 </div>
-                                <h5 class="bleu graisse-light">JUN 2014 - AUG 2018 </h5>
-                                <p class="gris">
-                                    Management of the local Insurance and Daily Banking markets (supervision of 6
-                                    employees), Local digital manager, Sales strategy, Retail and business customer
-                                    portfolio management, Financial analysis</p>
+                                <ol class="roles">
+                                    <li class="role">
+                                        <div class="role-head">
+                                            <h4 class="h5 gris role-title">Finance &amp; Insuring Expert</h4>
+                                            <span class="role-dates bleu">JUN 2014 - AUG 2018</span>
+                                        </div>
+                                        <p class="gris">Ran the agency's Insurance and Daily Banking markets (supervision of 6 employees), Local Digital Manager, Sales strategy, Retail and business customer portfolio management, Financial analysis</p>
+                                    </li>
+                                </ol>
                             </div>
-                            <!-- /Experience 2 -->
+                            <!-- /Block 2 -->
                             <hr class="hr-work">
-                            <!-- Experience 3 -->
-                            <div class="poste py-2 px-5">
-                                <div class="col-12 d-md-flex flex-wrap align-items-center pl-0">
-                                    <h4 class="gris pr-2 mb-0">Inbound Marketeer</h4>
-                                    <h6 class="graisse-light mb-0">@PYCTY, Belgium</h6>
+                            <!-- Block 3: PYCTY -->
+                            <div class="poste employer py-2 px-5">
+                                <div class="employer-head">
+                                    <div class="d-flex flex-wrap align-items-baseline">
+                                        <h3 class="h4 gris pr-2 mb-0">PYCTY</h3>
+                                        <p class="employer-place">Belgium</p>
+                                    </div>
                                 </div>
-                                <h5 class="bleu graisse-light">SEP 2013 - FEB 2014</h5>
-                                <p class="gris">
-                                    Project management, SEO, SEA, Lead nurturing (E-mailing, Calls-to-Action,
-                                    Landing Pages, etc.), Community management, Content management, Events
-                                    organization, Benchmarking</p>
+                                <ol class="roles">
+                                    <li class="role">
+                                        <div class="role-head">
+                                            <h4 class="h5 gris role-title">Inbound Marketeer</h4>
+                                            <span class="role-dates bleu">SEP 2013 - FEB 2014</span>
+                                        </div>
+                                        <p class="gris">Project management, SEO, SEA, Lead nurturing (E-mailing, Calls-to-Action, Landing Pages, etc.), Community management, Content management, Events organization, Benchmarking</p>
+                                    </li>
+                                </ol>
                             </div>
-                            <!-- /Experience 3 -->
+                            <!-- /Block 3 -->
                             <hr class="hr-work">
-                            <!-- Experience 4 -->
-                            <div class="poste py-2 px-5">
-                                <div class="col-12 d-md-flex flex-wrap align-items-center pl-0">
-                                    <h4 class="gris pr-2 mb-0">Sales Manager</h4>
-                                    <h6 class="graisse-light mb-0">@The Walt Disney Company, USA</h6>
+                            <!-- Block 4: The Walt Disney Company -->
+                            <div class="poste employer py-2 px-5">
+                                <div class="employer-head">
+                                    <div class="d-flex flex-wrap align-items-baseline">
+                                        <h3 class="h4 gris pr-2 mb-0">The Walt Disney Company</h3>
+                                        <p class="employer-place">FL, USA</p>
+                                    </div>
                                 </div>
-                                <h5 class="bleu graisse-light">JAN 2013 - JUL 2013</h5>
-                                <p class="gris">
-                                    Management of the largest store of the Epcot park (20.000 customers/day),
-                                    Registers, floorstock and stockpile management, Display optimization</p>
+                                <ol class="roles">
+                                    <li class="role">
+                                        <div class="role-head">
+                                            <h4 class="h5 gris role-title">Sales Section Lead</h4>
+                                            <span class="role-dates bleu">JAN - JUL 2013</span>
+                                        </div>
+                                        <p class="gris">Ran the men's clothing section in the largest store in the Epcot park (20,000 customers/day), Registers, Floor and back stock management</p>
+                                    </li>
+                                </ol>
                             </div>
-                            <!-- /Experience 4 -->
+                            <!-- /Block 4 -->
                         </div>
                     </div>
                     <!-- //////////////////////////////////////////////////// -->
                     <!-- Education section -->
                     <div id="education" class="py-sm-3 py-lg-0 pb-lg-1 tab-content hide">
                         <div class="shadow bg-white my-3 py-3 py-md-4">
-                            <div class="d-flex align-items-center justify-content-left px-5">
-                                <i class="mobile-hide fas fa-graduation-cap fa-2x gris"></i>
-                                <h1 class="pl-2">Education</h1>
+                            <div class="section-head">
+                                <i class="fas fa-graduation-cap fa-2x gris" aria-hidden="true"></i>
+                                <h2 class="section-title">Education</h2>
                             </div>
-                            <!-- Education 1 -->
-                            <div class="poste py-2 px-5">
-                                <div class="col-12 d-md-flex flex-wrap align-items-center pl-0">
-                                    <h4 class="gris pr-2 mb-0">PRINCE2 project management</h4>
-                                    <h6 class="graisse-light mb-0">@Axelos</h6>
+                            <!-- Block 1: Axelos -->
+                            <div class="poste employer py-2 px-5">
+                                <div class="employer-head">
+                                    <div class="d-flex flex-wrap align-items-baseline">
+                                        <h3 class="h4 gris pr-2 mb-0">Peoplecert</h3>
+                                        <p class="employer-place">Belgium</p>
+                                    </div>
+                                    <span class="employer-dates bleu">NOV 2020</span>
                                 </div>
-                                <h5 class="bleu graisse-light">NOV 2020</h5>
+                                <ol class="roles">
+                                    <li class="role">
+                                        <div class="role-head">
+                                            <h4 class="h5 gris role-title">PRINCE2 project management</h4>
+                                        </div>
+                                    </li>
+                                </ol>
                             </div>
-                            <!-- /Education 1 -->
+                            <!-- /Block 1 -->
                             <hr class="hr-work">
-                            <!-- Education 2 -->
-                            <div class="poste py-2 px-5">
-                                <div class="col-12 d-md-flex flex-wrap align-items-center pl-0">
-                                    <h4 class="gris pr-2 mb-0">Inbound Marketing</h4>
-                                    <h6 class="graisse-light mb-0">@Hubspot Academy</h6>
+                            <!-- Block 2: Hubspot Academy -->
+                            <div class="poste employer py-2 px-5">
+                                <div class="employer-head">
+                                    <div class="d-flex flex-wrap align-items-baseline">
+                                        <h3 class="h4 gris pr-2 mb-0">Hubspot Academy</h3>
+                                        <p class="employer-place">Online</p>
+                                    </div>
+                                    <span class="employer-dates bleu">NOV 2013</span>
                                 </div>
-                                <h5 class="bleu graisse-light">NOV 2013</h5>
+                                <ol class="roles">
+                                    <li class="role">
+                                        <div class="role-head">
+                                            <h4 class="h5 gris role-title">Inbound Marketing</h4>
+                                        </div>
+                                    </li>
+                                </ol>
                             </div>
-                            <!-- /Education 2 -->
+                            <!-- /Block 2 -->
                             <hr class="hr-work">
-                            <!-- Education 3 -->
-                            <div class="poste py-2 px-5">
-                                <div class="col-12 d-md-flex flex-wrap align-items-center pl-0">
-                                    <h4 class="gris pr-2 mb-0">Management</h4>
-                                    <h6 class="graisse-light mb-0">@University of California Riverside</h6>
+                            <!-- Block 3: University of California Riverside -->
+                            <div class="poste employer py-2 px-5">
+                                <div class="employer-head">
+                                    <div class="d-flex flex-wrap align-items-baseline">
+                                        <h3 class="h4 gris pr-2 mb-0">University of California Riverside</h3>
+                                        <p class="employer-place">CA, USA</p>
+                                    </div>
+                                    <span class="employer-dates bleu">JAN - JUL 2013</span>
                                 </div>
-                                <h5 class="bleu graisse-light">JAN 2013 - JUL 2013</h5>
-                                <p class="gris">
-                                    Minor in Strategic Marketing, Summa Cum Laude</p>
+                                <ol class="roles">
+                                    <li class="role">
+                                        <div class="role-head">
+                                            <h4 class="h5 gris role-title">Management</h4>
+                                        </div>
+                                        <p class="gris">Minor in Strategic Marketing, Summa Cum Laude</p>
+                                    </li>
+                                </ol>
                             </div>
-                            <!-- /Education 3 -->
+                            <!-- /Block 3 -->
                             <hr class="hr-work">
-                            <!-- Education 4 -->
-                            <div class="poste py-2 px-5">
-                                <div class="col-12 d-md-flex flex-wrap align-items-center pl-0">
-                                    <h4 class="gris pr-2 mb-0">Team Management & Strategy
-                                    </h4>
-                                    <h6 class="graisse-light mb-0">@Harvard Business Publishing</h6>
+                            <!-- Block 4: Harvard Business Publishing -->
+                            <div class="poste employer py-2 px-5">
+                                <div class="employer-head">
+                                    <div class="d-flex flex-wrap align-items-baseline">
+                                        <h3 class="h4 gris pr-2 mb-0">Harvard Business Publishing</h3>
+                                        <p class="employer-place">Online</p>
+                                    </div>
+                                    <span class="employer-dates bleu">JAN - JUL 2013</span>
                                 </div>
-                                <h5 class="bleu graisse-light">JAN 2013 - JUL 2013</h5>
+                                <ol class="roles">
+                                    <li class="role">
+                                        <div class="role-head">
+                                            <h4 class="h5 gris role-title">Team Management</h4>
+                                        </div>
+                                    </li>
+                                    <li class="role">
+                                        <div class="role-head">
+                                            <h4 class="h5 gris role-title">Strategy</h4>
+                                        </div>
+                                    </li>
+                                </ol>
                             </div>
-                            <!-- /Education 4 -->
+                            <!-- /Block 4 -->
                             <hr class="hr-work">
-                            <!-- Education 5-->
-                            <div class="poste py-2 px-5">
-                                <div class="col-12 d-md-flex flex-wrap align-items-center pl-0">
-                                    <h4 class="gris pr-2 mb-0">Bachelor’s degree in Marketing Management </h4>
-                                    <h6 class="graisse-light mb-0">@EPHEC</h6>
+                            <!-- Block 5: EPHEC -->
+                            <div class="poste employer py-2 px-5">
+                                <div class="employer-head">
+                                    <div class="d-flex flex-wrap align-items-baseline">
+                                        <h3 class="h4 gris pr-2 mb-0">EPHEC</h3>
+                                        <p class="employer-place">Belgium</p>
+                                    </div>
+                                    <span class="employer-dates bleu">SEP 2010 - JUL 2013</span>
                                 </div>
-                                <h5 class="bleu graisse-light">SEP 2010 - JUL 2013</h5>
-                                <p class="gris">
-                                    Minor in Communication, Summa Cum Laude</p>
+                                <ol class="roles">
+                                    <li class="role">
+                                        <div class="role-head">
+                                            <h4 class="h5 gris role-title">Bachelor’s degree in Marketing Management</h4>
+                                        </div>
+                                        <p class="gris">Minor in Communication, Summa Cum Laude</p>
+                                    </li>
+                                </ol>
                             </div>
-                            <!-- /Education 5 -->
+                            <!-- /Block 5 -->
                         </div>
                     </div>
                     <!-- //////////////////////////////////////////////////// -->
                     <!-- Skills section -->
-                    <div id="skills" class="d-md-flex justify-content-between py-sm-3 py-lg-0 tab-content hide">
+                    <div id="skills" class="d-md-flex justify-content-between py-sm-3 py-lg-0 pb-lg-1 tab-content hide">
                         <!-- Skills -->
-                        <div class="shadow bloc-skill bg-white my-3 py-2">
-                            <div class="d-flex align-items-center justify-content-center px-4">
-                                <i class="mobile-hide fas fa-cogs fa-2x gris"></i>
-                                <h1 class="pl-3">Hard skills</h1>
+                        <div class="shadow bloc-skill bg-white my-3 py-3 py-md-4">
+                            <div class="section-head">
+                                <i class="fas fa-cogs fa-2x gris" aria-hidden="true"></i>
+                                <h2 class="section-title">Hard skills</h2>
                             </div>
-                            <div class="d-flex flex-column align-items-center py-2 px-4">
-                                <ul>
+                            <ul class="skill-list">
                                     <li>
                                         <p class="graisse-bold">Adobe CC (Ps, Ai, In)</p>
                                     </li>
                                     <li>
-                                        <p class="graisse-bold">HTML & CSS</p>
+                                        <p class="graisse-bold">Artificial Intelligence</p>
                                     </li>
-                                    <li><a data-toggle="tooltip" title="Hubspot certified" class="graisse-bold">Inbound
-                                            Marketing</a></li>
+                                    <li>
+                                        <p class="graisse-bold" title="Hubspot certified">Inbound Marketing</p>
+                                    </li>
                                     <li>
                                         <p class="graisse-bold">Microsoft Office</p>
                                     </li>
-                                    <li><a data-toggle="tooltip" title="PRINCE2 certified" class="graisse-bold">Project
-                                            Management</a></li>
+                                    <li>
+                                        <p class="graisse-bold" title="PRINCE2 certified">Project Management</p>
+                                    </li>
                                 </ul>
-                            </div>
                         </div>
                         <!-- /Skills -->
                         <!-- Soft skills -->
-                        <div class="shadow bloc-skill bg-white my-3 py-2">
-                            <div class="d-flex align-items-center justify-content-center px-5">
-                                <i class="mobile-hide fas fa-brain fa-2x gris"></i>
-                                <h1 class="pl-3">Soft skills</h1>
+                        <div class="shadow bloc-skill bg-white my-3 py-3 py-md-4">
+                            <div class="section-head">
+                                <i class="fas fa-brain fa-2x gris" aria-hidden="true"></i>
+                                <h2 class="section-title">Soft skills</h2>
                             </div>
-                            <div class="d-flex flex-column align-items-center py-2 px-4">
-                                <ul>
+                            <ul class="skill-list">
                                     <li>
                                         <p class="graisse-bold">Creativity</p>
                                     </li>
@@ -383,35 +447,24 @@
                                         <p class="graisse-bold">Teamwork</p>
                                     </li>
                                 </ul>
-                            </div>
                         </div>
                         <!-- /Soft skills -->
                     </div>
-                    </section>
+                </main>
             </div>
-            </main>
         </div>
         <!--////////////////////////////////////////////////////FOOTER////////////////////////////////////////////////////-->
-        <footer class="d-flex justify-content-center" id="fadein">
-            <p style="font-size: 12px;">Copyright © 2022-<script>document.write(new Date().getFullYear())</script> Vincent Marichal</p>
+        <footer class="d-flex justify-content-center fadein">
+            <p class="footer-note">© 2022–<span id="year">2026</span> Vincent Marichal</p>
         </footer>
     </div>
 
-    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
-        integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
-        crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"
-        integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1"
-        crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"
-        integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM"
-        crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-    <script src="js/scripts.js"></script>
     <!--////////////////////////////////////////////////////KONAMI CODE////////////////////////////////////////////////////-->
     <div class="mario"></div>
     <div class="ground"></div>
-    <img class="cloud" src="img/konami/cloud.png" height="16" width="18"></img>
+    <img class="cloud" src="img/konami/cloud.png" height="16" width="18" alt="">
+
+    <script src="js/scripts.js"></script>
 </body>
 
 </html>

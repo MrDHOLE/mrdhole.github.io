@@ -1,110 +1,108 @@
-$(document).ready(function () {
-    $('.nav > li > a').click(function (event) {
-        event.preventDefault();//stop browser to take action for clicked anchor
+// Vanilla JS, no dependencies (jQuery, Popper and Bootstrap's JS are gone).
+(function () {
+    'use strict';
 
-        //get displaying tab content jQuery selector
-        var active_tab_selector = $('.nav > li.active > a').attr('href');
+    var $ = function (sel, root) { return (root || document).querySelector(sel); };
+    var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+    var now = new Date();
 
-        //find actived navigation and remove 'active' css
-        var actived_nav = $('.nav > li.active');
-        actived_nav.removeClass('active');
-
-        //add 'active' css into clicked navigation
-        $(this).parents('li').addClass('active');
-
-        //hide displaying tab content
-        $(active_tab_selector).removeClass('active');
-        $(active_tab_selector).addClass('hide');
-
-        //show target tab content
-        var target_tab_selector = $(this).attr('href');
-        $(target_tab_selector).removeClass('hide');
-        $(target_tab_selector).addClass('active');
+    /* ---------- Mobile tabs ---------- */
+    var navItems = $$('.nav > li');
+    var currentPane = null;
+    navItems.forEach(function (li) {
+        var link = li.querySelector('a');
+        link.addEventListener('click', function (event) {
+            event.preventDefault(); // stop the browser from jumping to the anchor
+            var target = $(link.getAttribute('href'));
+            navItems.forEach(function (item) { item.classList.remove('active'); });
+            li.classList.add('active');
+            if (currentPane) {
+                currentPane.classList.remove('active');
+                currentPane.classList.add('hide');
+            }
+            target.classList.remove('hide');
+            target.classList.add('active');
+            currentPane = target;
+        });
     });
-});
 
-$(document).ready(function () {
-    $('[data-toggle="tooltip"]').tooltip();
-});
+    /* ---------- Age ("September 1989 (36 years old)") ---------- */
+    var ageEl = $('[data-birth]');
+    if (ageEl) {
+        var b = ageEl.getAttribute('data-birth').split('-').map(Number); // YYYY-MM-DD
+        var age = now.getFullYear() - b[0];
+        if (now < new Date(now.getFullYear(), b[1] - 1, b[2])) { age--; }
+        ageEl.textContent = '(' + age + ' years old)';
+    }
 
-//Konami code
-var jump = "32" //spacebar
-var secret = "38384040373937396665"; //Konami code
-var input = "";
-var timer;
-var mode = false;
-var showMario = false;
-$(document).keyup(function (e) {
-    //alert(e.which);
-    input += e.which;
-    clearTimeout(timer);
-    timer = setTimeout(function () {
-        input = "";
-    }, 750);
-    check_input();
-});
-function check_input() {
-    if (input == jump) {
-        $('.mario').animate({ bottom: "200px" }, 150, function () {
-        }).animate({ bottom: "64px" }, 150);
-    }
-    if (input == secret) {
-        showMario = true;
-        $(".cloud").addClass("expand").fadeOut(1000);
-        setTimeout(function () {
-            $(".ground").css("visibility", "visible");
-            $("body").css({
-                "background": "#c6efff url('img/konami/background.png') fixed center bottom repeat-x", //Possible upgrade : fadein on the background, .fadeIn(1000) doesn't work...
-            });
-        }, 400);
-    }
-}
-;
-$(document).ready(function () {
-    setInterval(function () {
-        $('#konami-info').html('Keystroke: ' + input);
-    }, 100);
-});
-$(function () {
-    var mario = $('.mario');
-    var walking = 110;
-    mario.css("left", walking + "%");
-    var horizontal = mario.css('background-position-x');
-    var flag = 0;
-    var scroll = 23;
-    console.log(walking);
-    $(document).on("scroll", function () {
-        if (showMario == true) {
-            var scroll = $(document).scrollTop();
-            walking = walking - 1;
-            mario.css("left", walking + "%");
-            if (walking == -10) {
-                walking = 110;
-            }
-            if ((scroll % 3) == 0) {
-                if (horizontal == "0px") {
-                    mario.css("background-position-x", "-65px");
-                    horizontal = mario.css('background-position-x');
-                } else if ((horizontal == "-65px") && (flag == 0)) {
-                    mario.css("background-position-x", "-130px");
-                    horizontal = mario.css('background-position-x');
-                    flag = 1;
-                } else if ((horizontal == "-65px") && (flag == 1)) {
-                    mario.css("background-position-x", "0px");
-                    horizontal = mario.css('background-position-x');
-                    flag = 0;
-                } else if (horizontal == "-130px") {
-                    mario.css("background-position-x", "-65px");
-                    horizontal = mario.css('background-position-x');
-                }
-            }
+    /* ---------- Footer year ---------- */
+    var yearEl = $('#year');
+    if (yearEl) { yearEl.textContent = now.getFullYear(); }
+
+    /* ---------- Visitor switches tab: change title and favicon ---------- */
+    var pageTitle = document.title;
+    var icons = $$('link[rel="icon"]');
+    var originalHrefs = icons.map(function (l) { return l.getAttribute('href'); });
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+            document.title = 'Hey, come back!';
+            icons.forEach(function (l) { l.setAttribute('href', 'img/favicon/away.png'); });
+        } else {
+            document.title = pageTitle;
+            icons.forEach(function (l, i) { l.setAttribute('href', originalHrefs[i]); });
         }
-        //mario.css("background-position-x", horizontal+"px");
     });
-});
-//preventing spacebar to scroll down (and break the jump)
-window.addEventListener('keydown', function (e) {
-    if (e.keyCode == 32 && e.target == document.body) {
-        e.preventDefault();
+
+    /* ---------- Konami code easter egg ---------- */
+    var KONAMI = '38384040373937396665'; // up up down down left right left right B A
+    var SPACE = '32';
+    var input = '';
+    var timer;
+    var showMario = false;
+    var mario = $('.mario');
+    var cloud = $('.cloud');
+
+    function jump() {
+        mario.animate(
+            [{ bottom: '64px' }, { bottom: '200px', offset: 0.5 }, { bottom: '64px' }],
+            { duration: 300, easing: 'ease-in-out' }
+        );
     }
-});
+
+    function startEgg() {
+        showMario = true;
+        cloud.classList.add('expand');
+        cloud.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1000, fill: 'forwards' })
+            .finished.then(function () { cloud.style.display = 'none'; });
+        setTimeout(function () { document.body.classList.add('konami'); }, 400);
+    }
+
+    document.addEventListener('keyup', function (e) {
+        input += e.keyCode;
+        clearTimeout(timer);
+        timer = setTimeout(function () { input = ''; }, 750);
+        if (input === SPACE && showMario) { jump(); }
+        if (input === KONAMI) { startEgg(); }
+    });
+
+    // Mario walks (and animates) as the page scrolls
+    var walking = 110;
+    var frame = 0;
+    var frames = [0, -65, -130, -65]; // sprite x-offsets, in walking order
+    mario.style.left = walking + '%';
+    document.addEventListener('scroll', function () {
+        if (!showMario) { return; }
+        walking -= 1;
+        if (walking === -10) { walking = 110; }
+        mario.style.left = walking + '%';
+        if (Math.round(window.scrollY) % 3 === 0) {
+            frame = (frame + 1) % frames.length;
+            mario.style.backgroundPositionX = frames[frame] + 'px';
+        }
+    }, { passive: true });
+
+    // Only block the spacebar's page-scroll once Mario is on screen, so the jump doesn't scroll the page
+    window.addEventListener('keydown', function (e) {
+        if (showMario && e.code === 'Space' && e.target === document.body) { e.preventDefault(); }
+    });
+})();

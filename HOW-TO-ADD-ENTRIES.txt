@@ -1,0 +1,104 @@
+PORTAL - HOW TO ADD, CHANGE OR REMOVE A DESTINATION
+====================================================
+
+How it works
+------------
+portal.html contains a list (ENTRIES) of encrypted URLs. Nothing in the file
+reveals a URL or the word that unlocks it. When someone types a word, the page
+derives a key from it (PBKDF2-SHA-256, 100,000 iterations) and tries to decrypt
+every entry with AES-256-GCM. The entry that decrypts is the destination, and
+the browser opens it in a new tab. If none decrypts: "Unknown destination, try again".
+
+The word is not case sensitive and spaces around it are ignored: "test",
+"Test" and " TEST " are the same word.
+
+Files
+-----
+  portal.html          the page (contains SALT, ITERATIONS and ENTRIES)
+  add-entry.js         helper that encrypts one word + URL (Node.js only, no install)
+  HOW-TO-ADD-ENTRIES.txt   this file
+
+Requirement: Node.js (check with:  node --version).
+Linux:  sudo apt install nodejs   (or your distribution's equivalent)
+
+
+ADD A NEW ENTRY
+---------------
+1. Open a terminal in the folder containing portal.html and add-entry.js.
+
+2. Run (keep the quotes; word in lower case or not, it does not matter):
+
+     node add-entry.js "newword" "https://the-destination-url"
+
+   Example:
+
+     node add-entry.js "music" "https://open.spotify.com/user/1111"
+
+   If the URL contains a ! or a $ character, use single quotes around it:
+
+     node add-entry.js "sports" 'https://example.com/#!/page'
+
+   It prints one line like:
+
+         "bX1b0...long base64 text...==",
+
+3. Copy that whole line (with the quotes and the trailing comma) and paste it
+   inside the ENTRIES list in portal.html, before the closing  ];
+
+       const ENTRIES = [
+         "....",
+         "....",
+         "<-- paste here",
+       ];
+
+   Each run of the script produces a different text for the same input (random
+   IV). That is normal.
+
+4. Open portal.html in your browser, type the new word and check that the
+   redirect works. Also test it with capital letters.
+
+5. Commit and push (GitHub Desktop), then force-refresh the page (Ctrl+F5).
+
+6. Write the word and its destination in your password manager. The page
+   cannot show you the list afterwards: encrypted entries are not readable,
+   even by you.
+
+
+CHANGE A DESTINATION
+--------------------
+Encrypt the same word with the new URL (step 2), add the new line, and delete
+the old line. The old line cannot be recognised in the file, so if you don't
+remember which one it was, delete lines one by one while testing, or rebuild
+the list from your password manager.
+
+
+REMOVE AN ENTRY
+---------------
+Delete its line in ENTRIES. If you don't know which line it is, test by
+removing a line, reloading and typing the word.
+
+
+RULES TO KEEP IT WORKING
+------------------------
+- Never edit SALT or ITERATIONS in portal.html once entries exist. Every entry
+  was encrypted with them; changing either one breaks ALL entries. If you ever
+  must change them, re-run add-entry.js for every entry.
+- The script reads SALT and ITERATIONS directly from portal.html, so run it in
+  the folder where the current portal.html is (or pass the path as first
+  argument:  node add-entry.js path/to/portal.html "word" "url").
+- Two entries can't share the same word (only the first match would be used).
+- Words with accents work (normalised to the same form on both sides).
+
+
+SECURITY NOTES
+--------------
+- The URLs are hidden from anyone reading the source, but the words are the
+  only protection. Someone holding the HTML file can try guesses offline. It is fine
+  for discretion, not for secrets.
+- For something more sensitive, use a longer word or a phrase. Spaces and dashes are
+  allowed.
+- The page has noindex / no-referrer meta tags. Add it to your robots.txt
+  disallow list as well if you want search engines to skip it.
+- The destination opens in a new tab (noopener, no referrer), so it has no link
+  to the portal page with the word still typed in.
+- The destination site sees no referrer from the portal (no-referrer).

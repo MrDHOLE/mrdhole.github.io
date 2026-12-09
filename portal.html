@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Portal</title>
+    <style>
+      :root {
+        --bg: #eceff4;
+        --text: #495057;
+        --accent: #4dabf7;
+        --deep: #1971c2;
+        --card: #fff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      .gate {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .gate form {
+        background: var(--card);
+        border-left: 4px solid var(--accent);
+        border-radius: 8px;
+        padding: 28px;
+        width: 100%;
+        max-width: 360px;
+        box-shadow: 0 1px 3px rgba(73, 80, 87, 0.08);
+      }
+      h1 {
+        font-size: 1.4rem;
+        margin: 0 0 16px;
+        color: var(--deep);
+      }
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        font: inherit;
+        color: var(--text);
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        margin-bottom: 12px;
+      }
+      input:focus {
+        outline: 2px solid var(--accent);
+        border-color: var(--accent);
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        font: inherit;
+        font-weight: 500;
+        color: #fff;
+        background: var(--deep);
+        border: 0;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      .err {
+        color: #c92a2a;
+        font-size: 0.9rem;
+        margin: 0 0 12px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="gate">
+      <form id="gate-form">
+        <h1>Portal</h1>
+        <input
+          type="text"
+          id="gate-input"
+          placeholder="Where do you want to go?"
+          aria-label="Where do you want to go?"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          autofocus
+          required
+        />
+        <p class="err" id="gate-error" role="alert" hidden>Unknown destination, try again</p>
+        <button type="submit" id="gate-button">Take me there</button>
+      </form>
+    </div>
+    <script>
+      // Destinations are encrypted (AES-256-GCM). The key is derived from the typed word
+      // (PBKDF2-SHA-256), so a URL can only be read by someone who knows its word.
+      // To add an entry, see HOW-TO-ADD-ENTRIES.txt (do not edit SALT / ITERATIONS afterwards).
+      const SALT = "QXrT5nn94Y/75a/BOmV8iA==";
+      const ITERATIONS = 100000;
+      const ENTRIES = [
+    "9T40VTqJ/M67/hT4G1a6fxSWpW2Ts/GFrTU2Edl8lyP5pagQQdOwRdYazEeqG0qYLgXDXo4TkhXILVsdUPnnT4XJGVnwc4yqB42APw==",
+    "PAmVPxk07A0MgEZ4tnY8VXSjjKatc9O7EcFyzo5mX+v7+T05syIWZeQePNWqCvmPgQbERutm1SMOAkaawtps0b5ORmUdEubScIz89VIzJmHocy+4R4g=",
+    "kaudR2wLN8Ktep2Qu6TLdOWwDto+175R+6cYMiThMWzHsWHuk5mcbNhp2n0RjqvjKUu+SFngPBpVkc0wb1CdUK8+WJlHyGgCoByfN9DLM8r9lFUtFNJLbxHirxfIrNlI0Fzfg5KkWew2JkSPPvE=",
+    "/t7MNsLhs4V5k4tBREbPXnyE9pnU5HSXJGI6bumpAQ3QjDJ6pSrO3Ipad68ZzWAVDrkhryb9aamQzTkQbUA5Bg==",
+    "BKp2AlxMcNfd6ysFKCY1E0wQ5e5mpH5vwoNFwQYO5IDB4ZsfnwmvxhLk8ApLbrX7osCg+uO/rSp3DmPBioKQc7aS7y4=",
+    "T2131vRDEbRwa4uKg8fzE6tKAdv9kcD5EP3er/Xxlvk5V+iD4sci96RjDQsNCxG+DarylmG6Dj2YgKU0P7AH5Rm4",
+    "4pgBveBQklVFhTsFsxRdv7AZVNO/gJVISOSFiOef3ZY93wmnJN1SBd1lVy2WkOLEaj4w0m6/nG0i4Qe5",
+    "vx93gEF0rEWOlBobtoi0V7PoP0iKnvnIrI+NABLfUeGVMN2glABe8y9stdyV1Txwjfj+ycFCl8MuUuBAuwQu",
+    "c8YaD1c9Z+qX7e9bqd2B5+Dq6EEp3pOXAFlAdM/sqMZk5epnYtkTSvfC9C5JP9qQHyN4kmApWed7F/lDYA==",
+    "FIVq+o13D3/2w4Zc8ZDykOGKhGiLhdaEFxSY0C+WSwCJPpQ5RD7XFUIfoa6I5eR6MwGCaO1pe7JmJ4DP7YQwoFMY9OA=",
+    "ogTAv041mOd60p0rXqKNvjq+5FFwJcSeElMBZl67iAwiGECnlu9pRuUYqbEQYIzBDJCCkoOtcmGyMu/XIfDxHmaeY7s=",
+      ];
+
+      const form = document.getElementById("gate-form");
+      const input = document.getElementById("gate-input");
+      const error = document.getElementById("gate-error");
+      const button = document.getElementById("gate-button");
+
+      const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+      async function findDestination(word) {
+        const enc = new TextEncoder();
+        const base = await crypto.subtle.importKey("raw", enc.encode(word), "PBKDF2", false, ["deriveKey"]);
+        const key = await crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: b64(SALT), iterations: ITERATIONS, hash: "SHA-256" },
+          base,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["decrypt"]
+        );
+        for (const entry of ENTRIES) {
+          const data = b64(entry);
+          try {
+            const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: data.slice(0, 12) }, key, data.slice(12));
+            return new TextDecoder().decode(plain);
+          } catch (e) {
+            // wrong word for this entry: try the next one
+          }
+        }
+        return null;
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        // Case-insensitive, ignores spaces around the word
+        const word = input.value.trim().toLowerCase().normalize("NFC");
+        button.disabled = true;
+        error.hidden = true;
+        let target = null;
+        try {
+          target = await findDestination(word);
+        } catch (e) {}
+        button.disabled = false;
+        if (target) {
+          input.value = "";
+          // Not using "noopener" in the features: it makes window.open() return null even on success.
+          const tab = window.open(target, "_blank");
+          if (tab) tab.opener = null; // the new page cannot access this one
+          else location.assign(target); // new tab blocked by the browser: open in this tab instead
+        } else {
+          error.hidden = false;
+          input.select();
+        }
+      });
+    </script>
+  </body>
+</html>
