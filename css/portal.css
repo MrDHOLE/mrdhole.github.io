@@ -1,0 +1,75 @@
+:root {
+  --bg: #eceff4;
+  --text: #495057;
+  --accent: #4dabf7;
+  --deep: #1971c2;
+  --card: #fff;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.gate {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.gate form {
+  background: var(--card);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 28px;
+  width: 100%;
+  max-width: 360px;
+  box-shadow: 0 1px 3px rgba(73, 80, 87, 0.08);
+}
+h1 {
+  font-size: 1.4rem;
+  margin: 0 0 16px;
+  color: var(--deep);
+}
+input {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--text);
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+input:focus {
+  outline: 2px solid var(--accent);
+  border-color: var(--accent);
+}
+button {
+  width: 100%;
+  padding: 10px;
+  font: inherit;
+  font-weight: 500;
+  color: #fff;
+  background: var(--deep);
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.err {
+  color: #c92a2a;
+  font-size: 0.9rem;
+  margin: 0 0 12px;
+}
+[hidden] {
+  display: none !important;
+}

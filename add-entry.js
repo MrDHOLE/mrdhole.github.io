@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Usage: node add-entry.js [portal.html] "motdepasse" "https://url-de-destination"
-// Prints one line to paste inside the ENTRIES array of portal.html.
-// Needs only Node.js (no npm install). The salt and iteration count are read from portal.html.
+// Usage: node add-entry.js [js/portal.js] "motdepasse" "https://url-de-destination"
+// Prints one line to paste inside the ENTRIES array of js/portal.js.
+// Needs only Node.js (no npm install). The salt and iteration count are read from js/portal.js.
 const fs = require("fs");
 const crypto = require("crypto");
 
 const args = process.argv.slice(2);
-let file = "portal.html";
+let file = "js/portal.js";
 if (args.length === 3) file = args.shift();
 if (args.length !== 2) {
-  console.error('Usage: node add-entry.js [portal.html] "password" "https://url"');
+  console.error('Usage: node add-entry.js [js/portal.js] "password" "https://url"');
   process.exit(1);
 }
 const [password, url] = args;

@@ -3,20 +3,25 @@ PORTAL - HOW TO ADD, CHANGE OR REMOVE A DESTINATION
 
 How it works
 ------------
-portal.html contains a list (ENTRIES) of encrypted URLs. Nothing in the file
+js/portal.js contains a list (ENTRIES) of encrypted URLs. Nothing in the site
 reveals a URL or the word that unlocks it. When someone types a word, the page
 derives a key from it (PBKDF2-SHA-256, 100,000 iterations) and tries to decrypt
 every entry with AES-256-GCM. The entry that decrypts is the destination, and
 the browser opens it in a new tab. If none decrypts: "Unknown destination, try again".
 
-The word is not case sensitive and spaces around it are ignored: "test",
-"Test" and " TEST " are the same word.
+The word is not case sensitive and spaces around it are ignored: "steam",
+"Steam" and " STEAM " are the same word.
 
 Files
 -----
-  portal.html          the page (contains SALT, ITERATIONS and ENTRIES)
-  add-entry.js         helper that encrypts one word + URL (Node.js only, no install)
+  portal.html              the page (markup only)
+  css/portal.css           its styles
+  js/portal.js             the logic + SALT, ITERATIONS and ENTRIES (the encrypted list)
+  add-entry.js             helper that encrypts one word + URL (Node.js only, no install)
   HOW-TO-ADD-ENTRIES.txt   this file
+
+The code lives in separate files (not inline in portal.html) because the page's
+Content Security Policy only allows scripts and styles loaded from the site itself.
 
 Requirement: Node.js (check with:  node --version).
 Linux:  sudo apt install nodejs   (or your distribution's equivalent)
@@ -24,26 +29,27 @@ Linux:  sudo apt install nodejs   (or your distribution's equivalent)
 
 ADD A NEW ENTRY
 ---------------
-1. Open a terminal in the folder containing portal.html and add-entry.js.
+1. Open a terminal in the root folder of the site (the one containing
+   portal.html, js/ and add-entry.js).
 
-2. Run (keep the quotes; word in lower case or not, it does not matter):
+2. Run (keep the quotes; the word may be in any case):
 
      node add-entry.js "newword" "https://the-destination-url"
 
    Example:
 
-     node add-entry.js "music" "https://open.spotify.com/user/1111"
+     node add-entry.js "music" "https://open.spotify.com/user/1111528112"
 
    If the URL contains a ! or a $ character, use single quotes around it:
 
-     node add-entry.js "sports" 'https://example.com/#!/page'
+     node add-entry.js "games" 'https://example.com/#!/page'
 
    It prints one line like:
 
          "bX1b0...long base64 text...==",
 
 3. Copy that whole line (with the quotes and the trailing comma) and paste it
-   inside the ENTRIES list in portal.html, before the closing  ];
+   inside the ENTRIES list in js/portal.js, before the closing  ];
 
        const ENTRIES = [
          "....",
@@ -54,10 +60,15 @@ ADD A NEW ENTRY
    Each run of the script produces a different text for the same input (random
    IV). That is normal.
 
-4. Open portal.html in your browser, type the new word and check that the
-   redirect works. Also test it with capital letters.
+4. Test it. Opening portal.html straight from the disk works in Chromium-based
+   browsers but Firefox blocks it (security policy), so use a local server:
 
-5. Commit and push (GitHub Desktop), then force-refresh the page (Ctrl+F5).
+     python3 -m http.server 8000
+     then open http://localhost:8000/portal.html
+
+   Type the new word, also with capital letters.
+
+5. Commit and push (GitHub Desktop), then force-refresh the page (Ctrl+Shift+R).
 
 6. Write the word and its destination in your password manager. The page
    cannot show you the list afterwards: encrypted entries are not readable,
@@ -80,25 +91,27 @@ removing a line, reloading and typing the word.
 
 RULES TO KEEP IT WORKING
 ------------------------
-- Never edit SALT or ITERATIONS in portal.html once entries exist. Every entry
+- Never edit SALT or ITERATIONS in js/portal.js once entries exist. Every entry
   was encrypted with them; changing either one breaks ALL entries. If you ever
   must change them, re-run add-entry.js for every entry.
-- The script reads SALT and ITERATIONS directly from portal.html, so run it in
-  the folder where the current portal.html is (or pass the path as first
-  argument:  node add-entry.js path/to/portal.html "word" "url").
+- The script reads SALT and ITERATIONS directly from js/portal.js, so run it from
+  the site root (or pass the path as first argument:
+  node add-entry.js path/to/js/portal.js "word" "url").
 - Two entries can't share the same word (only the first match would be used).
 - Words with accents work (normalised to the same form on both sides).
+- After a change in js/portal.js, browsers may keep the old file for a few
+  minutes: Ctrl+Shift+R to reload without cache.
 
 
 SECURITY NOTES
 --------------
 - The URLs are hidden from anyone reading the source, but the words are the
-  only protection. Someone holding the HTML file can try guesses offline. It is fine
-  for discretion, not for secrets.
-- For something more sensitive, use a longer word or a phrase. Spaces and dashes are
-  allowed.
-- The page has noindex / no-referrer meta tags. Add it to your robots.txt
-  disallow list as well if you want search engines to skip it.
-- The destination opens in a new tab (noopener, no referrer), so it has no link
-  to the portal page with the word still typed in.
-- The destination site sees no referrer from the portal (no-referrer).
+  only protection. Someone holding the files can try guesses offline
+  (dictionary words like "steam" or "bike" are found quickly, even with the
+  100,000 iterations). It is fine for discretion, not for secrets.
+- For something more sensitive, use a longer word or a phrase, for example
+  "blue-fox-steam-2026". Spaces and dashes are allowed.
+- The page has noindex / no-referrer meta tags and a strict Content Security
+  Policy, like the other pages of the site.
+- The destination opens in a new tab and has no link back to the portal
+  (no opener, no referrer).

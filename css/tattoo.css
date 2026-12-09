@@ -1,0 +1,147 @@
+/* Roboto, self-hosted (no request to Google Fonts) */
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/roboto-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../fonts/roboto-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/roboto-latin-700-normal.woff2") format("woff2");
+}
+
+:root {
+  --bg: #eceff4;
+  --text: #495057;
+  --accent: #4dabf7;
+  --deep: #1971c2;
+  --card: #fff;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 20px 56px;
+}
+h1 {
+  font-size: 2rem;
+  margin: 0;
+  font-weight: 700;
+  color: var(--deep);
+}
+.sub {
+  margin: 2px 0 0;
+  opacity: 0.85;
+}
+.rule {
+  height: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin: 14px 0 28px;
+}
+h2 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--deep);
+  margin: 26px 0 8px;
+  font-weight: 700;
+}
+p {
+  margin: 0 0 12px;
+}
+.rcs {
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+}
+.rc {
+  display: flex;
+  gap: 18px;
+  background: var(--card);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 16px 20px;
+  box-shadow: 0 1px 3px rgba(73, 80, 87, 0.08);
+}
+.rc .g {
+  flex: 0 0 52px;
+  text-align: center;
+}
+.rc h3 {
+  margin: 0 0 6px;
+  font-size: 1.25rem;
+  color: var(--deep);
+}
+.rc h3 small {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text);
+  opacity: 0.85;
+  margin-left: 4px;
+}
+.rc p {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+}
+.tag {
+  display: inline-block;
+  background: rgba(77, 171, 247, 0.18);
+  color: var(--deep);
+  border-radius: 4px;
+  padding: 0 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-right: 4px;
+}
+a.tag {
+  text-decoration: none;
+  cursor: pointer;
+}
+a.tag:hover {
+  background: rgba(77, 171, 247, 0.32);
+}
+a.tag:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.note {
+  font-size: 0.88rem !important;
+  border-top: 1px solid rgba(77, 171, 247, 0.4);
+  padding-top: 8px;
+  margin-top: 10px !important;
+}
+@media (max-width: 560px) {
+  .rc {
+    padding: 14px;
+  }
+  .rc .g {
+    flex-basis: 40px;
+  }
+  .rc .g svg {
+    width: 36px;
+    height: auto;
+  }
+}
