@@ -412,6 +412,28 @@ hr {
     display: block;
 }
 
+.info-intro {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.info-intro > div {
+    padding-top: 1.8rem !important;
+    padding-bottom: 1.7rem !important;
+}
+
+#info {
+    padding-bottom: 2.4rem !important;
+}
+
+#info .row:last-child {
+    padding-bottom: 0 !important;
+}
+
+#info .row:last-child > .txt-hobbies:nth-last-child(-n+2) {
+    padding-bottom: 0 !important;
+}
+
 /*FOOTER*/
 footer {
     margin-top: 0.5rem;
